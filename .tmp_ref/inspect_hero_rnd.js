@@ -1,0 +1,13 @@
+const fs = require("fs");
+const h = fs.readFileSync("public/assets/home-body.html", "utf8");
+const m1 = h.indexOf("<main");
+const m2 = h.indexOf('<section class="sectionWrapper"');
+console.log("=== HERO ===");
+console.log(h.slice(m1, m2));
+const r1 = h.indexOf("rndsecWrapOuter");
+console.log("=== RND ===");
+console.log(h.slice(r1 - 120, r1 + 1600));
+const f1 = h.indexOf("collaborateSec");
+const f2 = h.indexOf("<footer");
+console.log("=== COLLAB TO FOOTER ===");
+console.log(h.slice(f1, f2));

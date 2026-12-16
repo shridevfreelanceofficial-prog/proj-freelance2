@@ -17,10 +17,10 @@ const VENDOR_SCRIPTS = [
 
 function getPageScript(pathname: string): string | null {
   const clean = pathname.replace(/\/+$/, "") || "/";
-  if (clean === "/") return "/assets/home-scripts.js?v=29";
+  if (clean === "/") return "/assets/home-scripts.js?v=30";
   const slug = clean.slice(1);
   if (["about-us", "offering", "contact-us", "career"].includes(slug)) {
-    return `/assets/pages/${slug}-scripts.js?v=29`;
+    return `/assets/pages/${slug}-scripts.js?v=30`;
   }
   return null;
 }
@@ -66,11 +66,11 @@ export default function LegacyScripts() {
       const cleanPath = pathname.replace(/\/+$/, "") || "/";
       const mainScript =
         cleanPath === "/offering"
-          ? "/assets/js/offer-custom.js?v=29"
-          : "/assets/js/custom.js?v=29";
+          ? "/assets/js/offer-custom.js?v=30"
+          : "/assets/js/custom.js?v=30";
       await loadScript(mainScript, true);
       if (cancelled) return;
-      await loadScript("/assets/js/loader.js?v=29", true);
+      await loadScript("/assets/js/loader.js?v=30", true);
 
       const pageScript = getPageScript(pathname);
       if (pageScript && !cancelled) {

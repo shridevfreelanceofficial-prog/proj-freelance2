@@ -1658,7 +1658,7 @@ function setupAnimations() {
         scrollTrigger: {
           trigger: ".theLegend",
           start: "top top",
-          end: isMob ? "+=300%" : "+=220%",
+          end: isMob ? "+=135%" : "+=125%",
           scrub: true,
           pin: true,
           anticipatePin: 1,
@@ -1749,8 +1749,8 @@ function setupAnimations() {
         );
       }
 
-      // Phase 2 (next 2 scrolls: 1 -> 3): hold fullscreen video cleanly
-      tl.to({}, { duration: 2 }, 1);
+      // Brief hold at fullscreen (~1 scroll) before moving smoothly to Founder section
+      tl.to({}, { duration: 0.45 }, 1);
 
       // ---------------- Exit scale ----------------
       gsap.to(legendsec, {

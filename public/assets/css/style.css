@@ -4722,20 +4722,64 @@ span.selected-value {
 
 
 
-/* About Us 9:16 Portrait Video */
+/* About Us 9:16 Portrait Video — exact original centered GSAP scale behavior */
+.theLegend {
+  height: 100vh !important;
+  position: relative !important;
+  overflow: hidden !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background: #141c1f !important;
+}
+.theLegend .legendWrapper {
+  position: relative !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+}
 .theLegend .videoThumb {
-  aspect-ratio: 9 / 16 !important;
-  width: min(360px, 78vw) !important;
-  height: auto !important;
-  max-height: 78vh !important;
-  margin: 0 auto !important;
-  border-radius: 18px !important;
+  position: absolute !important;
+  top: 54%;
+  left: 50%;
+  width: 70%;
+  height: 86vh;
+  z-index: 4 !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 24px !important;
   overflow: hidden !important;
 }
 .theLegend .videoThumb video {
-  width: 100% !important;
+  width: auto !important;
   height: 100% !important;
+  aspect-ratio: 9 / 16 !important;
+  max-width: 100% !important;
   object-fit: cover !important;
+  border-radius: 22px !important;
+  margin: 0 auto !important;
+}
+.theLegend .videoThumb .desktop_video { display: block !important; }
+.theLegend .videoThumb .mobile_video { display: none !important; }
+.theLegend .treepartLeft,
+.theLegend .treepartright {
+  display: block !important;
+  opacity: 1;
+  position: absolute !important;
+  top: 50% !important;
+  max-width: 22vw !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+.theLegend .treepartLeft { left: 1vw !important; }
+.theLegend .treepartright { right: 1vw !important; }
+.theLegend .treepartLeft img,
+.theLegend .treepartright img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 70vh !important;
+  object-fit: contain !important;
 }
 
 /* 3D Earth Container explicit dimensions */
@@ -4905,6 +4949,28 @@ span.selected-value {
   z-index: 99999 !important;
   transition: opacity 0.45s ease 0.95s, visibility 0.45s ease 0.95s !important;
 }
+.loader .text-wrapper {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+}
+.loader span.text-left,
+.loader span.text-right {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  font-size: clamp(24px, 5.2vw, 52px) !important;
+  letter-spacing: 2px !important;
+  line-height: 1.2 !important;
+}
 .loader.zoom-out {
   background: #ffffff !important;
   opacity: 0 !important;
@@ -4916,7 +4982,7 @@ span.selected-value {
 }
 .loader .frame-container {
   height: 440px !important;
-  animation: slideInCenterLarge 0.8s ease-in-out 0.5s forwards;
+  animation: slideInCenterLarge 0.8s ease-in-out 1.3s forwards !important;
 }
 .loader .frame-image {
   border-radius: 16px;
@@ -4964,7 +5030,7 @@ span.selected-value {
 @media (max-width: 767px) {
   .loader .frame-container {
     height: min(82vw, 330px) !important;
-    animation: slideInCenterMob 0.8s ease-in-out 0.5s forwards !important;
+    animation: slideInCenterMob 0.8s ease-in-out 1.3s forwards !important;
   }
   @keyframes slideInCenterMob {
     from { width: 0; }
@@ -5030,17 +5096,83 @@ span.selected-value {
     padding: 7px 9px !important;
   }
 
-  /* Our Work Mobile View preserving stacked scroll animation */
+  /* About Us Mobile centered 9:16 video & visible left/right leaf animations */
+  .theLegend {
+    padding-top: 70px !important;
+    min-height: 100vh !important;
+  }
+  .theLegend h1 {
+    font-size: 32px !important;
+    line-height: 1.15 !important;
+  }
+  .theLegend .videoThumb {
+    width: 85% !important;
+    height: 82vh !important;
+    top: 54%;
+  }
+  .theLegend .treepartLeft,
+  .theLegend .treepartright {
+    max-width: 24vw !important;
+    width: 24vw !important;
+    z-index: 2 !important;
+  }
+  .theLegend .treepartLeft { left: 0 !important; }
+  .theLegend .treepartright { right: 0 !important; }
+  .theLegend .treepartLeft img,
+  .theLegend .treepartright img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .theLegend .videoThumb .desktop_video { display: none !important; }
+  .theLegend .videoThumb .mobile_video { display: block !important; }
+
+  /* Our Work Mobile View — "Our Work" -> Sticky frozen images -> Text scrolls behind images with zero gap */
   .reserchDevelopment,
   .reserchDevelopment.secnew {
-    padding: 60px 16px 70px !important;
+    padding: 56px 16px 64px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    overflow: visible !important;
+  }
+  .reserchDevelopment .textscrollsec,
+  .reserchDevelopment .rndSection {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  .reserchDevelopment .our-work-title {
+    margin-bottom: 20px !important;
+    position: relative !important;
+    z-index: 8 !important;
   }
   .reserchDevelopment .rndsecWrapOuter {
-    margin-bottom: 24px !important;
-  }
-  .reserchDevelopment .rndsecWrap {
+    position: sticky !important;
+    top: 76px !important;
+    left: auto !important;
+    transform: none !important;
+    margin: 0 auto 16px !important;
+    padding: 10px 0 !important;
     width: 100% !important;
-    height: 250px !important;
+    height: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    z-index: 6 !important;
+    background: linear-gradient(180deg, #ea6a1f 80%, rgba(234, 106, 31, 0) 100%) !important;
+  }
+  .reserchDevelopment .rndsecWrapOuter::after,
+  .reserchDevelopment .rndsecWrapOuter::before {
+    display: none !important;
+  }
+  .reserchDevelopment .rndsecWrapOuter .rndsecWrap,
+  .reserchDevelopment .rndsecWrapOuter.imgdeactive .rndsecWrap {
+    width: min(340px, 88vw) !important;
+    height: 210px !important;
+    margin: 0 auto !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
     border-radius: 16px !important;
     overflow: hidden !important;
     position: relative !important;
@@ -5055,14 +5187,23 @@ span.selected-value {
   }
   .reserchDevelopment .textscrollsecPara {
     transform: none !important;
-    padding: 12px 4px 0 !important;
+    top: 0 !important;
+    margin-top: 0 !important;
+    position: relative !important;
+    z-index: 2 !important;
+    padding: 8px 6px 24px !important;
+    background: transparent !important;
   }
   .reserchDevelopment .textscrollsecPara p,
+  .reserchDevelopment .textscrollsec p,
   .reserchDevelopment .textscrollsecPara span {
     font-size: 15px !important;
     line-height: 1.65 !important;
     display: block !important;
-    margin-bottom: 12px !important;
+    margin-bottom: 14px !important;
+    padding-bottom: 0 !important;
+    opacity: 1 !important;
+    position: static !important;
   }
 }
 

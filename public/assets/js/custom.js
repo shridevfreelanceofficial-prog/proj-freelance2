@@ -209,6 +209,7 @@ function initSmoother() {
 // 4) Safe ScrollTrigger refresh helper
 // -------------------------------
 const safeRefresh = debounce(() => {
+  if (document.fullscreenElement || document.webkitFullscreenElement) return;
   try {
     // If smoother exists, update it before/after refresh
     if (smoother && typeof smoother.update === "function") {
@@ -304,7 +305,7 @@ function loaderFlow() {
 
   setTimeout(() => {
     imageInterval = setInterval(switchImage, 500);
-  }, 500);
+  }, 1300);
 
   // header show (preserve your previous timing)
   window.addEventListener("load", () => {
@@ -943,7 +944,7 @@ function setupAnimations() {
       console.warn("rnd-section pin error:", e);
     }
 
-    if (window.innerWidth < 992 && document.querySelector(".rndsecWrapOuter")) {
+    if (window.innerWidth >= 768 && window.innerWidth < 992 && document.querySelector(".rndsecWrapOuter")) {
       try {
         if (document.querySelector("#secondText")) {
           gsap.to(".rnd02", {
@@ -987,6 +988,18 @@ function setupAnimations() {
               trigger: "#fourthText",
               start: "top 60%",
               end: "top 65%",
+              scrub: true,
+            },
+          });
+        }
+        if (document.querySelector("#fifthText") && document.querySelector(".rnd05")) {
+          gsap.to(".rnd05", {
+            y: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#fifthText",
+              start: "top 65%",
+              end: "top 55%",
               scrub: true,
             },
           });
@@ -1018,7 +1031,7 @@ function setupAnimations() {
       }
     }
 
-    if (document.querySelector(".rndsecWrapOuter")) {
+    if (window.innerWidth > 767.98 && document.querySelector(".rndsecWrapOuter")) {
       try {
         if (document.querySelector("#secondText")) {
           gsap.to(".rnd02", {
@@ -1062,6 +1075,18 @@ function setupAnimations() {
               trigger: "#fourthText",
               start: "top 29%",
               end: "top 30%",
+              scrub: true,
+            },
+          });
+        }
+        if (document.querySelector("#fifthText") && document.querySelector(".rnd05")) {
+          gsap.to(".rnd05", {
+            y: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#fifthText",
+              start: "top 65%",
+              end: "top 55%",
               scrub: true,
             },
           });
@@ -1621,8 +1646,11 @@ function setupAnimations() {
       });
 
       // ---------------- Initial positions ----------------
-      gsap.set(treeLeft, { x: "0%" });
-      gsap.set(treeRight, { x: "0%" });
+      gsap.set([treeLeft, treeRight], { clearProps: "transform" });
+      gsap.set([treeLeft, treeRight], { x: 0, top: "62%", yPercent: -50, opacity: 1 });
+      gsap.set(videoThumb, { clearProps: "transform" });
+      gsap.set(videoThumb, { xPercent: -50, yPercent: -50, top: "62%", left: "50%", scale: window.innerWidth < 768 ? 0.78 : 0.48 });
+      gsap.set(".legendWrapper", { opacity: 1, y: 0 });
 
       // ---------------- MASTER TIMELINE ----------------
       const tl = gsap.timeline({
@@ -1682,20 +1710,21 @@ function setupAnimations() {
       tl.to(
         videoThumb,
         {
-          scale: 1,
-          // top: "49%",
-          yPercent: -50, // ADDED: Keep vertically centered 12.06.2026
-          top: "50%", // ADDED: Changed to 50% for 1440x900 viewport alignment compatibility 11.06.2026
-          width: "100%",
+          scale: 1.08,
+          xPercent: -50,
+          yPercent: -50,
+          top: "50%",
+          left: "50%",
           borderRadius: 0,
-          ease: "power2.out"
+          ease: "power2.out",
         },
         0,
       );
 
-      // ---------------- STEPWISE TREE MOVEMENT ----------------
-      tl.to(treeLeft, { x: "-100%", ease: "power1.out" }, 0);
-      tl.to(treeRight, { x: "100%", ease: "power1.out" }, 0);
+      // ---------------- Hide heading + slide left & right images offscreen ----------------
+      tl.to(".legendWrapper", { opacity: 0, y: -80, ease: "power2.out" }, 0);
+      tl.to(treeLeft, { x: "-120vw", opacity: 0, ease: "power1.out" }, 0);
+      tl.to(treeRight, { x: "120vw", opacity: 0, ease: "power1.out" }, 0);
 
       // ---------------- Exit scale ----------------
       gsap.to(legendsec, {
@@ -1748,12 +1777,42 @@ function setupAnimations() {
   =========================== */
       document
         .getElementById("legendsoundBtn")
-        .addEventListener("click", () => {
+        ?.addEventListener("click", () => {
           video.muted = !video.muted;
           soundBtn.className = video.muted
             ? "bi bi-volume-mute-fill"
             : "bi bi-volume-up-fill";
         });
+
+      /* ===========================
+     FULLSCREEN TOGGLE
+  =========================== */
+      if (typeof ScrollTrigger !== "undefined") {
+        ScrollTrigger.config({ autoRefreshEvents: "DOMContentLoaded,load" });
+      }
+      document.addEventListener("fullscreenchange", () => {
+        if (window.ScrollSmoother && ScrollSmoother.get()) {
+          ScrollSmoother.get().paused(!!document.fullscreenElement);
+        }
+      });
+      const fsBtn = document.getElementById("legendfullscreen");
+      if (fsBtn && !fsBtn.dataset.fsBound) {
+        fsBtn.dataset.fsBound = "1";
+        fsBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          if (document.fullscreenElement || document.webkitFullscreenElement) {
+            (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+          } else if (video.requestFullscreen) {
+            video.requestFullscreen().catch(() => {});
+          } else if (video.webkitRequestFullscreen) {
+            video.webkitRequestFullscreen();
+          } else if (video.webkitEnterFullscreen) {
+            video.webkitEnterFullscreen();
+          }
+        });
+      }
     })();
 
     (function () {
@@ -2578,15 +2637,7 @@ if (document.querySelector(".earthContainer")) {
     pinSprites.push(icon);
   }
 
-  function createPins() {
-    addPin(18.9894, 73.1175, "Panvel", "in");
-    addPin(19.0166, 73.0956, "Kamothe", "in");
-    addPin(19.0175, 73.0810, "Mansarovar", "in");
-    addPin(19.0473, 73.0699, "Kharghar", "in");
-    addPin(19.0237, 73.0404, "Belapur", "in");
-    addPin(19.0219, 73.0185, "Seawoods", "in");
-    addPin(19.0338, 73.0196, "Nerul", "in");
-  }
+  function createPins() {}
 
   /* TOOLTIP */
   const tooltip = document.createElement("div");
@@ -2619,7 +2670,7 @@ if (document.querySelector(".earthContainer")) {
 
     if (hits.length) {
       const d = hits[0].object.parent.userData;
-      tooltip.innerHTML = `<img src="https://flagcdn.com/w20/${d.code}.png" style="margin-right:6px">${d.country}`;
+      tooltip.innerHTML = `<img src="" style="margin-right:6px">${d.country}`;
       tooltip.style.opacity = 1;
       tooltip.style.left = e.clientX + 12 + "px";
       tooltip.style.top = e.clientY + 12 + "px";
@@ -2764,7 +2815,7 @@ window.scrollTo(0, 0);
   const rndSec = document.querySelector(".reserchDevelopment");
   if (!rndSec) return;
 
-  const titleEl = rndSec.querySelector(".sectionTitle h2, h2");
+  const titleEl = rndSec.querySelector(".our-work-title, .sectionTitle h2, h2");
   const imgWrap = rndSec.querySelector(".rndsecWrapOuter");
   const paraEl = rndSec.querySelector(".textscrollsecPara");
 
@@ -2777,7 +2828,7 @@ window.scrollTo(0, 0);
       ease: "power2.out",
     });
   }
-  if (imgWrap) {
+  if (imgWrap && window.innerWidth >= 768) {
     gsap.from(imgWrap, {
       scrollTrigger: { trigger: imgWrap, start: "top 75%" },
       scale: 0.9,
@@ -2786,7 +2837,18 @@ window.scrollTo(0, 0);
       ease: "power2.out",
     });
   }
-  if (paraEl) {
+  if (window.innerWidth < 768) {
+    rndSec.querySelectorAll(".rndsecWrap img").forEach((img) => {
+      gsap.from(img, {
+        scrollTrigger: { trigger: img, start: "top 88%" },
+        y: 28,
+        opacity: 0,
+        duration: 0.65,
+        ease: "power2.out",
+      });
+    });
+  }
+  if (paraEl && window.innerWidth > 767.98) {
     gsap.from(paraEl, {
       scrollTrigger: { trigger: paraEl, start: "top 75%" },
       y: 70,

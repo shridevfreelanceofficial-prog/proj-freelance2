@@ -1645,24 +1645,37 @@ function setupAnimations() {
         ease: "power3.out",
       });
 
+      const isMob = window.innerWidth < 768;
       // ---------------- Initial positions ----------------
       gsap.set([treeLeft, treeRight], { clearProps: "transform" });
       gsap.set([treeLeft, treeRight], { x: 0, top: "62%", yPercent: -50, opacity: 1 });
       gsap.set(videoThumb, { clearProps: "transform" });
-      gsap.set(videoThumb, { xPercent: -50, yPercent: -50, top: "62%", left: "50%", scale: window.innerWidth < 768 ? 0.78 : 0.48 });
+      gsap.set(videoThumb, { xPercent: -50, yPercent: -50, top: "62%", left: "50%", scale: isMob ? 0.78 : 0.48 });
       gsap.set(".legendWrapper", { opacity: 1, y: 0 });
 
-      // ---------------- MASTER TIMELINE ----------------
+      // ---------------- MASTER TIMELINE (1st scroll: clear text/trees & zoom; next 2 scrolls: hold fullscreen) ----------------
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: ".theLegend",
           start: "top top",
-          end: "+=200%",
+          end: isMob ? "+=300%" : "+=220%",
           scrub: true,
           pin: true,
           anticipatePin: 1,
+          onLeave: () => {
+            if (headerArea) headerArea.classList.remove("nav-transparent");
+          },
+          onLeaveBack: () => {
+            if (headerArea) headerArea.classList.remove("nav-transparent");
+          },
           onUpdate: (self) => {
-            // ---- Heading ----
+            if (headerArea) {
+              if (self.progress >= 0.22 && self.progress < 0.98) {
+                headerArea.classList.add("nav-transparent");
+              } else {
+                headerArea.classList.remove("nav-transparent");
+              }
+            }
             if (self.progress > 0.1 && !headingActive) {
               headingActive = true;
               legendHeading.classList.add("active");
@@ -1670,8 +1683,6 @@ function setupAnimations() {
               headingActive = false;
               legendHeading.classList.remove("active");
             }
-
-            // ---- Tree class ----
             if (self.progress > 0.1 && !treeActive) {
               treeActive = true;
               legendsec.classList.add("move");
@@ -1679,52 +1690,67 @@ function setupAnimations() {
               treeActive = false;
               legendsec.classList.remove("move");
             }
-
-            // ---- Video play ----
-            if (self.progress <= 0.8 && !hasActivated) {
+            if (!hasActivated) {
               hasActivated = true;
               video.play().catch(() => {});
-              // videoThumb.classList.add("active");
-            } else if (self.progress < 0.8 && hasActivated) {
-              hasActivated = false;
-              // videoThumb.classList.remove("active");
             }
-
-            // Target the video thumb
-            const videoThumb = document.querySelector(".videoThumb");
-
-            gsap.to(videoThumb, {
-              scrollTrigger: {
-                trigger: videoThumb,
-                start: "top 50%",
-                end: "bottom 50%",
-                toggleClass: { targets: videoThumb, className: "active" },
-                once: true,
-              },
-            });
           },
         },
       });
 
-      // ---------------- Video scale section ----------------
-      tl.to(
-        videoThumb,
-        {
-          scale: 1.08,
-          xPercent: -50,
-          yPercent: -50,
-          top: "50%",
-          left: "50%",
-          borderRadius: 0,
-          ease: "power2.out",
-        },
-        0,
-      );
+      // Phase 1 (first scroll: 0 -> 1): hide heading + slide side images out + zoom video to fullscreen
+      tl.to(".legendWrapper", { opacity: 0, y: -90, duration: 1, ease: "power2.out" }, 0);
+      tl.to(treeLeft, { x: "-120vw", opacity: 0, duration: 1, ease: "power1.out" }, 0);
+      tl.to(treeRight, { x: "120vw", opacity: 0, duration: 1, ease: "power1.out" }, 0);
 
-      // ---------------- Hide heading + slide left & right images offscreen ----------------
-      tl.to(".legendWrapper", { opacity: 0, y: -80, ease: "power2.out" }, 0);
-      tl.to(treeLeft, { x: "-120vw", opacity: 0, ease: "power1.out" }, 0);
-      tl.to(treeRight, { x: "120vw", opacity: 0, ease: "power1.out" }, 0);
+      if (isMob) {
+        tl.to(
+          videoThumb,
+          {
+            scale: 1,
+            xPercent: -50,
+            yPercent: -50,
+            top: "50%",
+            left: "50%",
+            width: "100vw",
+            height: "100vh",
+            borderRadius: 0,
+            duration: 1,
+            ease: "power2.out",
+          },
+          0,
+        );
+        tl.to(
+          ".theLegend .videoThumb video",
+          {
+            width: "100vw",
+            height: "100vh",
+            maxHeight: "100vh",
+            borderRadius: 0,
+            duration: 1,
+            ease: "power2.out",
+          },
+          0,
+        );
+      } else {
+        tl.to(
+          videoThumb,
+          {
+            scale: 1.08,
+            xPercent: -50,
+            yPercent: -50,
+            top: "50%",
+            left: "50%",
+            borderRadius: 0,
+            duration: 1,
+            ease: "power2.out",
+          },
+          0,
+        );
+      }
+
+      // Phase 2 (next 2 scrolls: 1 -> 3): hold fullscreen video cleanly
+      tl.to({}, { duration: 2 }, 1);
 
       // ---------------- Exit scale ----------------
       gsap.to(legendsec, {

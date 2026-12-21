@@ -4,7 +4,7 @@ try {
     var originalHref = link.getAttribute('href');
 
     function updateLink() {
-        if (window.innerWidth <= 768) {
+        if (window.innerWidth <= 992) {
             link.setAttribute('href', '#');
         } else {
             link.setAttribute('href', originalHref);

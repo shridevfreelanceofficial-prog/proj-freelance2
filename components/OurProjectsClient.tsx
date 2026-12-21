@@ -194,23 +194,44 @@ export default function OurProjectsClient() {
 
                 <div className="menuWrapper">
                   <ul className="menunav">
-                    <li className="menu-item menu-item-has-children hasdropdown">
+                    <li className="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children hasdropdown">
                       <div className="dropdowntitlle">
                         <a href="/offering">
                           <span>
                             Our Services <i className="bi bi-chevron-down"></i>
                           </span>
                         </a>
+                        <img src="/assets/images/arrowdown.svg" alt="" />
                       </div>
-                      <ul className="sub-menu">
-                        <li><a href="/offering?text=1">Website Development</a></li>
-                        <li><a href="/offering?text=2">App Development</a></li>
-                        <li><a href="/offering?text=3">Custom Software Development</a></li>
-                        <li><a href="/offering?text=4">Automation and AI Workflows</a></li>
-                      </ul>
+                      <div className="offer_menu">
+                        <ul>
+                          <li className="for-mmenu menu-item menu-item-type-custom menu-item-object-custom">
+                            <a href="/offering"><span>View All</span></a>
+                          </li>
+                          <li className="menu-item menu-item-type-custom menu-item-object-custom">
+                            <a href="/offering?text=1"><span>Website Development</span></a>
+                          </li>
+                          <li className="menu-item menu-item-type-custom menu-item-object-custom">
+                            <a href="/offering?text=4"><span>Automation and AI Workflows</span></a>
+                          </li>
+                          <li className="menu-item menu-item-type-custom menu-item-object-custom">
+                            <a href="/offering?text=2"><span>App Development</span></a>
+                          </li>
+                          <li className="menu-item menu-item-type-custom menu-item-object-custom">
+                            <a href="/offering?text=3"><span>Custom Software Development</span></a>
+                          </li>
+                        </ul>
+                      </div>
                     </li>
-                    <li className="menu-item"><a href="/our-projects">Our Projects</a></li>
-                    <li className="menu-item"><a href="/about-us">About Us</a></li>
+                    <li className="menu-item menu-item-type-post_type menu-item-object-page">
+                      <a href="/our-projects"><span>Our Projects</span></a>
+                    </li>
+                    <li className="menu-item menu-item-type-post_type menu-item-object-page">
+                      <a href="/about-us"><span>About Us</span></a>
+                    </li>
+                    <li className="menu-item menu-item-type-post_type menu-item-object-page mobcontact">
+                      <a href="/contact-us"><span>Contact Us</span></a>
+                    </li>
                   </ul>
                   <a href="/contact-us" className="btn BtnPrimary">
                     <span>Contact Us</span>

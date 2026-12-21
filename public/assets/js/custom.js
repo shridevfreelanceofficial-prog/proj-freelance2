@@ -130,14 +130,39 @@ if (openBtn) {
 }
 // enquiry now custom modal
 $(document).ready(function () {
-  $(".toogleBtn").click(function () {
+  function closeMobileNav() {
+    $(".toogleBtn").removeClass("btnActive");
+    $(".headerArea").removeClass("mobActive");
+    $(".hasdropdown").removeClass("showDropdown");
+  }
+
+  $(".toogleBtn").off("click.mobnav").on("click.mobnav", function () {
     $(this).toggleClass("btnActive");
-    $(".headerArea ").toggleClass("mobActive");
+    $(".headerArea").toggleClass("mobActive");
+    if (!$(".headerArea").hasClass("mobActive")) {
+      $(".hasdropdown").removeClass("showDropdown");
+    }
   });
 
-  $(".dropdowntitlle").click(function () {
+  $(".dropdowntitlle").off("click.mobnav").on("click.mobnav", function (e) {
+    if (window.innerWidth <= 992) {
+      e.preventDefault();
+    }
     $(".hasdropdown").toggleClass("showDropdown");
   });
+
+  // Close mobile nav immediately whenever any actual navigation link is clicked
+  $(".menuWrapper ul.menunav").off("click.mobnavlink", "a").on("click.mobnavlink", "a", function (e) {
+    const href = $(this).attr("href") || "";
+    const isDropdownToggle = $(this).closest(".dropdowntitlle").length > 0 && window.innerWidth <= 992;
+    if (isDropdownToggle || href === "#") {
+      e.preventDefault();
+      return;
+    }
+    closeMobileNav();
+  });
+
+  window.addEventListener("pageshow", closeMobileNav);
 });
 
 // -------------------------------

@@ -4880,3 +4880,20 @@
     max-width: 100vw !important;
   }
 }
+
+/* Ensure Mobile Drawer links (including Contact Us) are crisp white and clickable */
+@media (max-width: 992px) {
+  .headerArea.mobActive .menuWrapper ul.menunav {
+    background: #2A757B !important;
+    z-index: 21 !important;
+    pointer-events: auto !important;
+  }
+  .headerArea.mobActive .menuWrapper ul.menunav li a,
+  .headerArea.mobActive .menuWrapper ul.menunav li .dropdowntitlle a,
+  .headerArea.mobActive .menuWrapper ul.menunav li span {
+    color: #ffffff !important;
+  }
+  .headerArea.mobActive .menuWrapper ul.menunav li.mobcontact {
+    display: block !important;
+  }
+}

@@ -112,14 +112,38 @@ document.addEventListener("click", function () {
 });
 // enquiry now custom modal
 $(document).ready(function () {
-  $(".toogleBtn").click(function () {
+  function closeMobileNav() {
+    $(".toogleBtn").removeClass("btnActive");
+    $(".headerArea").removeClass("mobActive");
+    $(".hasdropdown").removeClass("showDropdown");
+  }
+
+  $(".toogleBtn").off("click.mobnav").on("click.mobnav", function () {
     $(this).toggleClass("btnActive");
-    $(".headerArea ").toggleClass("mobActive");
+    $(".headerArea").toggleClass("mobActive");
+    if (!$(".headerArea").hasClass("mobActive")) {
+      $(".hasdropdown").removeClass("showDropdown");
+    }
   });
 
-  $(".dropdowntitlle").click(function () {
+  $(".dropdowntitlle").off("click.mobnav").on("click.mobnav", function (e) {
+    if (window.innerWidth <= 992) {
+      e.preventDefault();
+    }
     $(".hasdropdown").toggleClass("showDropdown");
   });
+
+  $(".menuWrapper ul.menunav").off("click.mobnavlink", "a").on("click.mobnavlink", "a", function (e) {
+    const href = $(this).attr("href") || "";
+    const isDropdownToggle = $(this).closest(".dropdowntitlle").length > 0 && window.innerWidth <= 992;
+    if (isDropdownToggle || href === "#") {
+      e.preventDefault();
+      return;
+    }
+    closeMobileNav();
+  });
+
+  window.addEventListener("pageshow", closeMobileNav);
 });
 
 (function(fn){ if(document.readyState!=="loading"){fn();} else {document.addEventListener("DOMContentLoaded",fn);} })( () => {
@@ -1865,30 +1889,30 @@ if (window.ResizeObserver) {
 
   menuLinks.forEach((link) => {
     link?.addEventListener("click", function (e) {
-      e.preventDefault();
-
       let text = this.textContent.trim();
 
       let targetSection = null;
 
-      // ---------- IF CONDITIONS ----------
-      if (text === "Fine Fragrances") {
-        targetSection = ".first_fragnance_sec";
-      } else if (text === "Personal Care") {
-        targetSection = ".second_fragnance_sec";
-      } else if (text === "Air Care") {
-        targetSection = ".third_fragnance_sec";
-      } else if (text === "Home Care") {
-        targetSection = ".four_fragnance_sec";
+      if (text === "View All") {
+        targetSection = "#website-dev";
+      } else if (text === "Website Development") {
+        targetSection = "#website-dev";
+      } else if (text === "App Development") {
+        targetSection = "#app-dev";
+      } else if (text === "Custom Software Development" || text === "Automation and AI Workflows") {
+        targetSection = "#custom-software";
       }
-      // -----------------------------------
 
-      if (targetSection) {
+      if (targetSection && document.querySelector(targetSection)) {
+        e.preventDefault();
+        $(".toogleBtn").removeClass("btnActive");
+        $(".headerArea").removeClass("mobActive");
+        $(".hasdropdown").removeClass("showDropdown");
         gsap.to(window, {
-          duration: 1, // slower scroll
+          duration: 1,
           scrollTo: {
             y: targetSection,
-            offsetY: 140,
+            offsetY: 90,
           },
           ease: "power3.out",
         });
@@ -1906,21 +1930,19 @@ if (window.ResizeObserver) {
     let targetSection = null;
 
     if (sectionNumber == 1) {
-      targetSection = ".first_fragnance_sec";
+      targetSection = "#website-dev";
     } else if (sectionNumber == 2) {
-      targetSection = ".second_fragnance_sec";
-    } else if (sectionNumber == 3) {
-      targetSection = ".third_fragnance_sec";
-    } else if (sectionNumber == 4) {
-      targetSection = ".four_fragnance_sec";
+      targetSection = "#app-dev";
+    } else if (sectionNumber == 3 || sectionNumber == 4) {
+      targetSection = "#custom-software";
     }
 
-    if (targetSection) {
+    if (targetSection && document.querySelector(targetSection)) {
       gsap.to(window, {
         duration: 1,
         scrollTo: {
           y: targetSection,
-          offsetY: 140,
+          offsetY: 90,
         },
         ease: "power3.out",
       });

@@ -30,53 +30,47 @@
 
                             <div class="menuWrapper">
                                 <ul class="menunav">
-                                    <li class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current-menu-ancestor current-menu-parent menu-item-has-children hasdropdown"><div class="dropdowntitlle"><a href="/offering"><span>Our Services <i class="bi bi-chevron-down"></i></span></a><img src="/assets/images/arrowdown.svg" alt="" /></div><div class="offer_menu"><ul><li class="for-mmenu menu-item menu-item-type-custom menu-item-object-custom current-menu-item"><a href="/offering"><span>View All</span></a></li><li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/offering?text=1"><span>Website Development</span></a></li><li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/offering?text=4"><span>Automation and AI Workflows</span></a></li><li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/offering?text=2"><span>App Development</span></a></li><li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/offering?text=3"><span>Custom Software Development</span></a></li></ul></div></li><li class="menu-item menu-item-type-post_type menu-item-object-page"><a href="/our-projects"><span>Our Projects</span></a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page"><a href="/about-us"><span>About Us</span></a></li><li class="menu-item menu-item-type-post_type menu-item-object-page mobcontact"><a href="/contact-us"><span>Contact Us</span></a></li>                                </ul>
-                                <!-- 
-                                <ul class="menunav">
-
-                                    <-?php wp_nav_menu( array( 'container' => '', 'menu' => 'Primary Manu', 'items_wrap' => '%3$s'));?>
-
-                                </ul> -->
-                                <!-- <ul class="menunav">
-                                    <li class="hasdropdown ">
+                                    <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children hasdropdown">
                                         <div class="dropdowntitlle">
-                                            <a href="/offering"><span>Our Services <i
-                                                        class="bi bi-chevron-down"></i></span> </a><img src="/assets/images/arrowdown.svg" alt="" />
+                                            <a href="/offering"><span>Our Services <i class="bi bi-chevron-down"></i></span></a>
+                                            <img src="/assets/images/arrowdown.svg" alt="" />
                                         </div>
                                         <div class="offer_menu">
                                             <ul>
-                                                <li><a href="/offering" class="for-mmenu"><span>View All</span></a></li>
-
-                                                <li>
-                                                    <a href="/offering?text=1"><span>Website Development</span></a>
+                                                <li class="for-mmenu menu-item">
+                                                    <a href="/offering"><span>View All</span></a>
                                                 </li>
-                                                 <li>
-                                                    <a href="/offering?text=2"><span>App Development</span></a>
+                                                <li class="menu-item nested-service-item">
+                                                    <a href="/service-enquiry?service=Website%20Development">
+                                                        <span>Website Development</span>
+                                                        <i class="bi bi-chevron-right nested-arrow"></i>
+                                                    </a>
+                                                    <div class="nested-service-submenu">
+                                                        <a href="/service-enquiry?service=E-commerce%20Solutions&parent=Website%20Development"><span>E-commerce Solutions</span></a>
+                                                        <a href="/service-enquiry?service=Custom%20Software%20Development&parent=Website%20Development"><span>Custom Software Development</span></a>
+                                                    </div>
                                                 </li>
-                                                 <li>
-                                                    <a href="/offering?text=3"><span>Custom Software Development</span></a>
+                                                <li class="menu-item nested-service-item">
+                                                    <a href="/service-enquiry?service=App%20Development">
+                                                        <span>App Development</span>
+                                                        <i class="bi bi-chevron-right nested-arrow"></i>
+                                                    </a>
+                                                    <div class="nested-service-submenu">
+                                                        <a href="/service-enquiry?service=E-commerce%20Solutions&parent=App%20Development"><span>E-commerce Solutions</span></a>
+                                                        <a href="/service-enquiry?service=Custom%20Software%20Development&parent=App%20Development"><span>Custom Software Development</span></a>
+                                                    </div>
                                                 </li>
-                                                <li>
-                                                    <a href="/offering?text=4"><span>Automation and AI Workflows</span></a>
+                                                <li class="menu-item">
+                                                    <a href="/service-enquiry?service=Digital%20Marketing%20(Coming%20Soon)"><span>Digital Marketing (Coming Soon)</span></a>
                                                 </li>
-                                               
-                                               
                                             </ul>
                                         </div>
                                     </li>
-                                    
-                                    <li><a href="/our-projects"><span>Our Projects</span></a></li>
-<li><a href="/about-us"><span>About Us</span></a></li>
-                                    
-                                    
-                                    <li class="mobcontact">
-                                        <a href="/contact-us"><span>Contact Us</span></a>
-                                    </li>
-                                </ul> -->
-
-
-
+                                    <li class="menu-item"><a href="/our-projects"><span>Our Projects</span></a></li>
+                                    <li class="menu-item"><a href="/build-with-us"><span>Build with Us</span></a></li>
+                                    <li class="menu-item"><a href="/about-us"><span>About Us</span></a></li>
+                                    <li class="menu-item mobcontact"><a href="/contact-us"><span>Contact Us</span></a></li>
+                                </ul>
                                 <a href="/contact-us" class="btn BtnPrimary">
 
                                     <span>Contact Us</span>
@@ -104,7 +98,7 @@
         <span style="display:inline-block;font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:#48b8c0;margin-bottom:12px;">ShriDev Freelance &bull; Our Services</span>
         <h1 style="color:#ffffff !important;font-size:clamp(36px,5vw,68px);font-weight:400;margin-bottom:18px;">Transparent Packages &amp; <span style="color:#48b8c0;font-style:italic;">Custom Engineering</span></h1>
         <p style="font-size:16px;color:rgba(255,255,255,0.82);max-width:720px;margin:0 auto;">
-          Websites, mobile apps, custom software, and AI automation workflows engineered with clean UX, modern UI, and performance-first architecture.
+          Website Development, App Development, E-commerce Solutions, Custom Software Development, and Digital Marketing (Coming Soon) — engineered with clean UX, modern UI, and performance-first architecture.
         </p>
       </div>
     </section>
@@ -131,7 +125,7 @@
                 <li>&#10003; Free SSL Certificate</li>
                 <li>&#10003; 1 Month Free Support</li>
               </ul>
-              <a href="https://wa.me/917045332855?text=Hi%20ShriDev%20Freelance%2C%20I%20want%20to%20choose%20the%20Website%20Starter%20Package%20(%E2%82%B99%2C000)." target="_blank" rel="noopener noreferrer" style="margin-top:auto;background:#1E2436;color:#fff;text-align:center;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;">Choose Starter</a>
+              <a href="/service-enquiry?service=Website%20Development&plan=Starter" style="margin-top:auto;background:#1E2436;color:#fff;text-align:center;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;">Choose Starter</a>
             </div>
           </div>
 
@@ -150,7 +144,7 @@
                 <li>&#10003; Social Media Integrations</li>
                 <li>&#10003; Speed Optimization</li>
               </ul>
-              <a href="https://wa.me/917045332855?text=Hi%20ShriDev%20Freelance%2C%20I%20want%20to%20choose%20the%20Website%20Professional%20Package%20(%E2%82%B935%2C000)." target="_blank" rel="noopener noreferrer" style="margin-top:auto;background:#2A757B;color:#fff;text-align:center;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;">Choose Professional</a>
+              <a href="/service-enquiry?service=Website%20Development&plan=Professional" style="margin-top:auto;background:#2A757B;color:#fff;text-align:center;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;">Choose Professional</a>
             </div>
           </div>
 
@@ -169,7 +163,7 @@
                 <li>&#10003; Premium Theme &amp; Customization</li>
                 <li>&#10003; 6 Months Priority Support</li>
               </ul>
-              <a href="https://wa.me/917045332855?text=Hi%20ShriDev%20Freelance%2C%20I%20want%20to%20choose%20the%20E-Commerce%20Website%20Package%20(%E2%82%B960%2C000%2B)." target="_blank" rel="noopener noreferrer" style="margin-top:auto;background:#1E2436;color:#fff;text-align:center;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;">Choose E-Commerce</a>
+              <a href="/service-enquiry?service=E-commerce%20Solutions&parent=Website%20Development&plan=E-Commerce%20Website" style="margin-top:auto;background:#1E2436;color:#fff;text-align:center;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;">Choose E-Commerce</a>
             </div>
           </div>
         </div>
@@ -198,7 +192,7 @@
                 <li>&#10003; Firebase Backend Integration</li>
                 <li>&#10003; 1 Month Maintenance</li>
               </ul>
-              <a href="https://wa.me/917045332855?text=Hi%20ShriDev%20Freelance%2C%20I%20want%20to%20select%20the%20MVP%20Starter%20App%20Package%20(%E2%82%B945%2C000)." target="_blank" rel="noopener noreferrer" style="margin-top:auto;background:#1E2436;color:#fff;text-align:center;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid #2A757B;">Select MVP Starter</a>
+              <a href="/service-enquiry?service=App%20Development&plan=MVP%20Starter" style="margin-top:auto;background:#1E2436;color:#fff;text-align:center;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid #2A757B;">Select MVP Starter</a>
             </div>
           </div>
 
@@ -218,7 +212,7 @@
                 <li>&#10003; App Store &amp; Play Store Setup</li>
                 <li>&#10003; 3 Months Maintenance</li>
               </ul>
-              <a href="https://wa.me/917045332855?text=Hi%20ShriDev%20Freelance%2C%20I%20want%20to%20select%20the%20Cross%20Platform%20App%20Package%20(%E2%82%B985%2C000)." target="_blank" rel="noopener noreferrer" style="margin-top:auto;background:#2A757B;color:#fff;text-align:center;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;">Select Cross Platform</a>
+              <a href="/service-enquiry?service=App%20Development&plan=Cross%20Platform" style="margin-top:auto;background:#2A757B;color:#fff;text-align:center;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;">Select Cross Platform</a>
             </div>
           </div>
 
@@ -237,42 +231,42 @@
                 <li>&#10003; Dedicated Admin Dashboard</li>
                 <li>&#10003; 6 Months Priority Support</li>
               </ul>
-              <a href="https://wa.me/917045332855?text=Hi%20ShriDev%20Freelance%2C%20I%20want%20to%20select%20the%20Enterprise%20Level%20App%20Package%20(%E2%82%B91%2C50%2C000%2B)." target="_blank" rel="noopener noreferrer" style="margin-top:auto;background:#1E2436;color:#fff;text-align:center;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid #2A757B;">Select Enterprise Level</a>
+              <a href="/service-enquiry?service=App%20Development&plan=Enterprise%20Level" style="margin-top:auto;background:#1E2436;color:#fff;text-align:center;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid #2A757B;">Select Enterprise Level</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Custom Software & Automation/AI Workflows -->
+    <!-- Custom Software & Digital Marketing (Coming Soon) -->
     <section id="custom-software" style="padding:80px 20px;background:linear-gradient(135deg,#1E2436 0%,#14383c 100%);color:#fff;">
       <div class="container" style="max-width:1140px;">
         <div class="row g-4">
           <div class="col-lg-6 offer-anim-card">
-            <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(72,184,192,0.3);border-radius:18px;padding:36px;height:100%;">
+            <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(72,184,192,0.3);border-radius:18px;padding:36px;height:100%;display:flex;flex-direction:column;">
               <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#48b8c0;">03 &bull; Custom Software Development</span>
               <h3 style="font-size:28px;margin:10px 0 14px;color:#fff;">Custom Software &amp; Admin Systems</h3>
               <p style="color:rgba(255,255,255,0.82);font-size:15px;line-height:1.7;">
                 Tailored ERP dashboards, booking &amp; billing systems, CRM portals, inventory tools, and PostgreSQL/Prisma cloud backends built specifically for your workflow.
               </p>
               <p style="color:#48b8c0;font-weight:600;margin:16px 0 22px;">Pricing: Based on Requirements</p>
-              <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;">
+                <a href="/service-enquiry?service=Custom%20Software%20Development" style="background:#2A757B;color:#fff;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;"><span>Enquire Now</span><i class="bi bi-arrow-right"></i></a>
                 <a href="https://wa.me/917045332855?text=Hi%20ShriDev%20Freelance%2C%20I%20am%20interested%20in%20Custom%20Software%20Development.%20Let's%20discuss%20my%20requirements." target="_blank" rel="noopener noreferrer" style="background:#25D366;color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;"><i class="bi bi-whatsapp"></i> WhatsApp Us</a>
-                <a href="/contact-us" style="background:#2A757B;color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;">Contact Us</a>
               </div>
             </div>
           </div>
           <div class="col-lg-6 offer-anim-card">
-            <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(72,184,192,0.3);border-radius:18px;padding:36px;height:100%;">
-              <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#48b8c0;">04 &bull; Automation &amp; AI Workflows</span>
-              <h3 style="font-size:28px;margin:10px 0 14px;color:#fff;">Automation &amp; AI Workflows</h3>
+            <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(72,184,192,0.3);border-radius:18px;padding:36px;height:100%;display:flex;flex-direction:column;">
+              <span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#a7f3d0;">04 &bull; Coming Soon</span>
+              <h3 style="font-size:28px;margin:10px 0 14px;color:#fff;">Digital Marketing (Coming Soon)</h3>
               <p style="color:rgba(255,255,255,0.82);font-size:15px;line-height:1.7;">
-                Automate repetitive operations with WhatsApp/email lead pipelines, AI chatbots, webhook orchestrations, and automated reporting so your team focuses on growth.
+                Strategic social media management, reels &amp; content creation, SEO growth campaigns, and lead generation services launching soon at ShriDev Freelance.
               </p>
-              <p style="color:#48b8c0;font-weight:600;margin:16px 0 22px;">Pricing: Based on Requirements</p>
-              <div style="display:flex;flex-wrap:wrap;gap:12px;">
-                <a href="https://wa.me/917045332855?text=Hi%20ShriDev%20Freelance%2C%20I%20am%20interested%20in%20Automation%20and%20AI%20Workflows.%20Let's%20discuss%20my%20requirements." target="_blank" rel="noopener noreferrer" style="background:#25D366;color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;"><i class="bi bi-whatsapp"></i> WhatsApp Us</a>
-                <a href="/contact-us" style="background:#2A757B;color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;">Contact Us</a>
+              <p style="color:#a7f3d0;font-weight:600;margin:16px 0 22px;">Join Our Priority Waitlist</p>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;">
+                <a href="/service-enquiry?service=Digital%20Marketing%20(Coming%20Soon)" style="background:#2A757B;color:#fff;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;"><span>Notify Me</span><i class="bi bi-arrow-right"></i></a>
+                <a href="https://wa.me/917045332855?text=Hi%20ShriDev%20Freelance%2C%20please%20notify%20me%20when%20Digital%20Marketing%20launches." target="_blank" rel="noopener noreferrer" style="background:#25D366;color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;"><i class="bi bi-whatsapp"></i> WhatsApp Us</a>
               </div>
             </div>
           </div>
@@ -293,18 +287,20 @@
                     <div class="footerContents">
                         <h4>Our Services <img src="/assets/images/arrowdown.svg" alt="arrowdown"></h4>
                         <ul class="footerNav">
-                            <li><a href="/offering?text=1">Website Development</a></li>
-                            <li><a href="/offering?text=2">App Development</a></li>
-                            <li><a href="/offering?text=3">Custom Software Development</a></li>
-                            <li><a href="/offering?text=4">Automation and AI Workflows</a></li>
+                            <li><a href="/service-enquiry?service=Website%20Development">Website Development</a></li>
+                            <li><a href="/service-enquiry?service=App%20Development">App Development</a></li>
+                            <li><a href="/service-enquiry?service=E-commerce%20Solutions">E-commerce Solutions</a></li>
+                            <li><a href="/service-enquiry?service=Custom%20Software%20Development">Custom Software Development</a></li>
+                            <li><a href="/service-enquiry?service=Digital%20Marketing%20(Coming%20Soon)">Digital Marketing (Coming Soon)</a></li>
                         </ul>
                     </div>
 
                     <div class="footerContents">
                         <h4>Know Us <img src="/assets/images/arrowdown.svg" alt="arrowdown"></h4>
                         <ul class="footerNav">
-                            <li><a href="/our-projects"><span>Our Projects</span></a></li>
-<li><a href="/about-us">About Us</a></li>
+                            <li><a href="/our-projects">Our Projects</a></li>
+                            <li><a href="/build-with-us">Build with Us</a></li>
+                            <li><a href="/about-us">About Us</a></li>
                             <li><a href="/contact-us">Contact Us</a></li>
                         </ul>
                     </div>

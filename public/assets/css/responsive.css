@@ -4897,3 +4897,125 @@
     display: block !important;
   }
 }
+
+/* =========================================================================
+   Nested Services Dropdown (Website Dev & App Dev -> E-commerce & Custom Software)
+   + Mobile Our Work Exact Content-Fit Height (no extra bottom space)
+   ========================================================================= */
+@media (min-width: 993px) {
+  .hasdropdown .offer_menu,
+  .hasdropdown ul {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+  }
+  .hasdropdown:hover > .offer_menu,
+  .hasdropdown:hover ul {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    max-height: 600px !important;
+    overflow: visible !important;
+  }
+}
+@media (min-width: 768px) {
+  .reserchDevelopment .rndsecWrapOuter .rndsecWrap {
+    margin-top: 20px !important;
+  }
+}
+.nested-service-item {
+  position: relative !important;
+}
+.nested-service-item > a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+.nested-arrow {
+  font-size: 13px !important;
+  opacity: 0.7 !important;
+}
+.nested-service-submenu {
+  display: none;
+  position: absolute;
+  left: 100%;
+  top: 0;
+  min-width: 270px;
+  background: #f2f4f5;
+  border-radius: 8px;
+  padding: 12px 22px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+  border: 1px solid rgba(42, 117, 123, 0.18);
+  z-index: 60;
+}
+.nested-service-item:hover > .nested-service-submenu {
+  display: block;
+}
+.nested-service-submenu a {
+  display: block !important;
+  padding: 14px 0 !important;
+  font-family: var(--spectral) !important;
+  font-size: 19px !important;
+  line-height: 1.25 !important;
+  color: #1E2436 !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  text-align: left !important;
+}
+.nested-service-submenu a:last-child {
+  border-bottom: none !important;
+}
+.nested-service-submenu a:hover {
+  color: #2A757B !important;
+}
+
+@media (max-width: 992px) {
+  .nested-arrow {
+    display: none !important;
+  }
+  .nested-service-submenu {
+    display: block !important;
+    position: static !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 4px 0 8px 16px !important;
+    min-width: 0 !important;
+  }
+  .nested-service-submenu a {
+    font-size: 16px !important;
+    padding: 5px 0 !important;
+    color: rgba(255, 255, 255, 0.88) !important;
+    border-bottom: none !important;
+  }
+}
+
+/* Mobile Our Work: fit height strictly to its content with zero extra blank space below */
+@media (max-width: 767.98px) {
+  .reserchDevelopment,
+  .reserchDevelopment.secnew {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 42px 12px 36px !important;
+    margin: 0 !important;
+  }
+  .reserchDevelopment .rndSection,
+  .reserchDevelopment .textscrollsec,
+  .reserchDevelopment .textscrollsecPara,
+  .reserchDevelopment .textscrollsecPara p {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .reserchDevelopment #fifthText {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .homecollab.collaborateSec {
+    margin-top: 0 !important;
+    padding-top: 52px !important;
+  }
+}

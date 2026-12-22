@@ -1881,42 +1881,17 @@ if (window.ResizeObserver) {
   });
 });
 
-// for menu link same page
+// for menu link same page (only intercept if link targets an in-page # section, not /service-enquiry)
 (function(fn){ if(document.readyState!=="loading"){fn();} else {document.addEventListener("DOMContentLoaded",fn);} })( () => {
   gsap.registerPlugin(ScrollToPlugin);
 
   const menuLinks = document.querySelectorAll(".offer_menu ul li a");
 
   menuLinks.forEach((link) => {
-    link?.addEventListener("click", function (e) {
-      let text = this.textContent.trim();
-
-      let targetSection = null;
-
-      if (text === "View All") {
-        targetSection = "#website-dev";
-      } else if (text === "Website Development") {
-        targetSection = "#website-dev";
-      } else if (text === "App Development") {
-        targetSection = "#app-dev";
-      } else if (text === "Custom Software Development" || text === "Automation and AI Workflows") {
-        targetSection = "#custom-software";
-      }
-
-      if (targetSection && document.querySelector(targetSection)) {
-        e.preventDefault();
-        $(".toogleBtn").removeClass("btnActive");
-        $(".headerArea").removeClass("mobActive");
-        $(".hasdropdown").removeClass("showDropdown");
-        gsap.to(window, {
-          duration: 1,
-          scrollTo: {
-            y: targetSection,
-            offsetY: 90,
-          },
-          ease: "power3.out",
-        });
-      }
+    link?.addEventListener("click", function () {
+      $(".toogleBtn").removeClass("btnActive");
+      $(".headerArea").removeClass("mobActive");
+      $(".hasdropdown").removeClass("showDropdown");
     });
   });
 });

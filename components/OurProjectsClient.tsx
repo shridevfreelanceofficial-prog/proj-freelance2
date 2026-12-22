@@ -208,23 +208,37 @@ export default function OurProjectsClient() {
                           <li className="for-mmenu menu-item menu-item-type-custom menu-item-object-custom">
                             <a href="/offering"><span>View All</span></a>
                           </li>
-                          <li className="menu-item menu-item-type-custom menu-item-object-custom">
-                            <a href="/offering?text=1"><span>Website Development</span></a>
+                          <li className="menu-item nested-service-item">
+                            <a href="/service-enquiry?service=Website%20Development">
+                              <span>Website Development</span>
+                              <i className="bi bi-chevron-right nested-arrow"></i>
+                            </a>
+                            <div className="nested-service-submenu">
+                              <a href="/service-enquiry?service=E-commerce%20Solutions&parent=Website%20Development"><span>E-commerce Solutions</span></a>
+                              <a href="/service-enquiry?service=Custom%20Software%20Development&parent=Website%20Development"><span>Custom Software Development</span></a>
+                            </div>
                           </li>
-                          <li className="menu-item menu-item-type-custom menu-item-object-custom">
-                            <a href="/offering?text=4"><span>Automation and AI Workflows</span></a>
+                          <li className="menu-item nested-service-item">
+                            <a href="/service-enquiry?service=App%20Development">
+                              <span>App Development</span>
+                              <i className="bi bi-chevron-right nested-arrow"></i>
+                            </a>
+                            <div className="nested-service-submenu">
+                              <a href="/service-enquiry?service=E-commerce%20Solutions&parent=App%20Development"><span>E-commerce Solutions</span></a>
+                              <a href="/service-enquiry?service=Custom%20Software%20Development&parent=App%20Development"><span>Custom Software Development</span></a>
+                            </div>
                           </li>
-                          <li className="menu-item menu-item-type-custom menu-item-object-custom">
-                            <a href="/offering?text=2"><span>App Development</span></a>
-                          </li>
-                          <li className="menu-item menu-item-type-custom menu-item-object-custom">
-                            <a href="/offering?text=3"><span>Custom Software Development</span></a>
+                          <li className="menu-item">
+                            <a href="/service-enquiry?service=Digital%20Marketing%20(Coming%20Soon)"><span>Digital Marketing (Coming Soon)</span></a>
                           </li>
                         </ul>
                       </div>
                     </li>
                     <li className="menu-item menu-item-type-post_type menu-item-object-page">
                       <a href="/our-projects"><span>Our Projects</span></a>
+                    </li>
+                    <li className="menu-item menu-item-type-post_type menu-item-object-page">
+                      <a href="/build-with-us"><span>Build with Us</span></a>
                     </li>
                     <li className="menu-item menu-item-type-post_type menu-item-object-page">
                       <a href="/about-us"><span>About Us</span></a>
@@ -550,10 +564,11 @@ export default function OurProjectsClient() {
                         Our Services <img src="/assets/images/arrowdown.svg" alt="arrowdown" />
                       </h4>
                       <ul className="footerNav">
-                        <li><a href="/offering?text=1">Website Development</a></li>
-                        <li><a href="/offering?text=2">App Development</a></li>
-                        <li><a href="/offering?text=3">Custom Software Development</a></li>
-                        <li><a href="/offering?text=4">Automation and AI Workflows</a></li>
+                        <li><a href="/service-enquiry?service=Website%20Development">Website Development</a></li>
+                        <li><a href="/service-enquiry?service=App%20Development">App Development</a></li>
+                        <li><a href="/service-enquiry?service=E-commerce%20Solutions">E-commerce Solutions</a></li>
+                        <li><a href="/service-enquiry?service=Custom%20Software%20Development">Custom Software Development</a></li>
+                        <li><a href="/service-enquiry?service=Digital%20Marketing%20(Coming%20Soon)">Digital Marketing (Coming Soon)</a></li>
                       </ul>
                     </div>
 
@@ -563,6 +578,7 @@ export default function OurProjectsClient() {
                       </h4>
                       <ul className="footerNav">
                         <li><a href="/our-projects">Our Projects</a></li>
+                        <li><a href="/build-with-us">Build with Us</a></li>
                         <li><a href="/about-us">About Us</a></li>
                         <li><a href="/contact-us">Contact Us</a></li>
                       </ul>

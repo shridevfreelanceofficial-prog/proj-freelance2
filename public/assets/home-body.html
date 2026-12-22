@@ -50,53 +50,47 @@
 
                             <div class="menuWrapper">
                                 <ul class="menunav">
-                                    <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children hasdropdown"><div class="dropdowntitlle"><a href="/offering"><span>Our Services <i class="bi bi-chevron-down"></i></span></a><img src="/assets/images/arrowdown.svg" alt="" /></div><div class="offer_menu"><ul><li class="for-mmenu menu-item menu-item-type-custom menu-item-object-custom"><a href="/offering"><span>View All</span></a></li><li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/offering?text=1"><span>Website Development</span></a></li><li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/offering?text=4"><span>Automation and AI Workflows</span></a></li><li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/offering?text=2"><span>App Development</span></a></li><li class="menu-item menu-item-type-custom menu-item-object-custom"><a href="/offering?text=3"><span>Custom Software Development</span></a></li></ul></div></li><li class="menu-item menu-item-type-post_type menu-item-object-page"><a href="/our-projects"><span>Our Projects</span></a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page"><a href="/about-us"><span>About Us</span></a></li><li class="menu-item menu-item-type-post_type menu-item-object-page mobcontact"><a href="/contact-us"><span>Contact Us</span></a></li>                                </ul>
-                                <!-- 
-                                <ul class="menunav">
-
-                                    <-?php wp_nav_menu( array( 'container' => '', 'menu' => 'Primary Manu', 'items_wrap' => '%3$s'));?>
-
-                                </ul> -->
-                                <!-- <ul class="menunav">
-                                    <li class="hasdropdown ">
+                                    <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children hasdropdown">
                                         <div class="dropdowntitlle">
-                                            <a href="/offering"><span>Our Services <i
-                                                        class="bi bi-chevron-down"></i></span> </a><img src="/assets/images/arrowdown.svg" alt="" />
+                                            <a href="/offering"><span>Our Services <i class="bi bi-chevron-down"></i></span></a>
+                                            <img src="/assets/images/arrowdown.svg" alt="" />
                                         </div>
                                         <div class="offer_menu">
                                             <ul>
-                                                <li><a href="/offering" class="for-mmenu"><span>View All</span></a></li>
-
-                                                <li>
-                                                    <a href="/offering?text=1"><span>Website Development</span></a>
+                                                <li class="for-mmenu menu-item">
+                                                    <a href="/offering"><span>View All</span></a>
                                                 </li>
-                                                 <li>
-                                                    <a href="/offering?text=2"><span>App Development</span></a>
+                                                <li class="menu-item nested-service-item">
+                                                    <a href="/service-enquiry?service=Website%20Development">
+                                                        <span>Website Development</span>
+                                                        <i class="bi bi-chevron-right nested-arrow"></i>
+                                                    </a>
+                                                    <div class="nested-service-submenu">
+                                                        <a href="/service-enquiry?service=E-commerce%20Solutions&parent=Website%20Development"><span>E-commerce Solutions</span></a>
+                                                        <a href="/service-enquiry?service=Custom%20Software%20Development&parent=Website%20Development"><span>Custom Software Development</span></a>
+                                                    </div>
                                                 </li>
-                                                 <li>
-                                                    <a href="/offering?text=3"><span>Custom Software Development</span></a>
+                                                <li class="menu-item nested-service-item">
+                                                    <a href="/service-enquiry?service=App%20Development">
+                                                        <span>App Development</span>
+                                                        <i class="bi bi-chevron-right nested-arrow"></i>
+                                                    </a>
+                                                    <div class="nested-service-submenu">
+                                                        <a href="/service-enquiry?service=E-commerce%20Solutions&parent=App%20Development"><span>E-commerce Solutions</span></a>
+                                                        <a href="/service-enquiry?service=Custom%20Software%20Development&parent=App%20Development"><span>Custom Software Development</span></a>
+                                                    </div>
                                                 </li>
-                                                <li>
-                                                    <a href="/offering?text=4"><span>Automation and AI Workflows</span></a>
+                                                <li class="menu-item">
+                                                    <a href="/service-enquiry?service=Digital%20Marketing%20(Coming%20Soon)"><span>Digital Marketing (Coming Soon)</span></a>
                                                 </li>
-                                               
-                                               
                                             </ul>
                                         </div>
                                     </li>
-                                    
-                                    <li><a href="/our-projects"><span>Our Projects</span></a></li>
-<li><a href="/about-us"><span>About Us</span></a></li>
-                                    
-                                    
-                                    <li class="mobcontact">
-                                        <a href="/contact-us"><span>Contact Us</span></a>
-                                    </li>
-                                </ul> -->
-
-
-
+                                    <li class="menu-item"><a href="/our-projects"><span>Our Projects</span></a></li>
+                                    <li class="menu-item"><a href="/build-with-us"><span>Build with Us</span></a></li>
+                                    <li class="menu-item"><a href="/about-us"><span>About Us</span></a></li>
+                                    <li class="menu-item mobcontact"><a href="/contact-us"><span>Contact Us</span></a></li>
+                                </ul>
                                 <a href="/contact-us" class="btn BtnPrimary">
 
                                     <span>Contact Us</span>
@@ -149,9 +143,9 @@
                  <div class="container">
                      <div class="row">
                          <div class="col-md-12 text-center">
-                             <div style="font-size:12px;letter-spacing:0.35em;text-transform:uppercase;color:#a7f3d0;margin-bottom:14px;">WEB &bull; SOFTWARE &bull; AUTOMATION</div>
+                             <div style="font-size:12px;letter-spacing:0.35em;text-transform:uppercase;color:#a7f3d0;margin-bottom:14px;">WEB &bull; APPS &bull; DIGITAL SOLUTIONS</div>
                              <h1>Crafting <br />Digital <span><i>Experiences.</i></span></h1>
-                             <h6>Websites, custom software &amp; automation solutions for businesses and growing brands.</h6>
+                             <h6>Websites, mobile apps, e-commerce &amp; custom software solutions for growing brands.</h6>
                              <div class="loadingBar"></div>
                              <a href="#offeringsecId" id="scrollBtn"><span class="desktext">SCROLL</span> <span class="mobiletext">SWIPE</span> DOWN</a>
                          </div>
@@ -161,21 +155,21 @@
 
              <!-- 4 Corner Showcase Cards -->
              <div class="hero-cards-mobile-grid">
-                 <a href="/offering?text=1" class="hero-corner-card hc-lt">
+                 <a href="/service-enquiry?service=Website%20Development" class="hero-corner-card hc-lt">
                      <img src="/assets/images/hero-section/Glowing Website Development Dashboard.png" alt="Website Development" />
                      <div class="hc-label"><span>Website Development</span><span>&rarr;</span></div>
                  </a>
-                 <a href="/offering?text=3" class="hero-corner-card hc-lb">
-                     <img src="/assets/images/hero-section/Custom Software Solutions Panel (1).png" alt="Custom Software Solution" />
-                     <div class="hc-label"><span>Custom Software Solution</span><span>&rarr;</span></div>
+                 <a href="/service-enquiry?service=Custom%20Software%20Development&parent=Website%20Development" class="hero-corner-card hc-lb">
+                     <img src="/assets/images/hero-section/Custom Software Solutions Panel (1).png" alt="Custom Software Development" />
+                     <div class="hc-label"><span>Custom Software Development</span><span>&rarr;</span></div>
                  </a>
-                 <a href="/offering?text=2" class="hero-corner-card hc-rt">
+                 <a href="/service-enquiry?service=E-commerce%20Solutions&parent=Website%20Development" class="hero-corner-card hc-rt">
                      <img src="/assets/images/hero-section/Neon E-Commerce Solutions Mockup (1).png" alt="E-commerce Solutions" />
                      <div class="hc-label"><span>E-commerce Solutions</span><span>&rarr;</span></div>
                  </a>
-                 <a href="/offering?text=4" class="hero-corner-card hc-rb">
-                     <img src="/assets/images/hero-section/Futuristic Robot Automation Banner (1).png" alt="Automation & AI Workflows" />
-                     <div class="hc-label"><span>Automation &amp; AI Workflows</span><span>&rarr;</span></div>
+                 <a href="/service-enquiry?service=App%20Development" class="hero-corner-card hc-rb">
+                     <img src="/assets/images/hero-section/Futuristic Robot Automation Banner (1).png" alt="App Development" />
+                     <div class="hc-label"><span>App Development</span><span>&rarr;</span></div>
                  </a>
              </div>
          </div>
@@ -209,28 +203,31 @@
                                          <div class="swiper offeringSlider">
                                              <div class="swiper-wrapper">
                                                  <div class="swiper-slide">
-                                                     <div class="offeringItem" style="background:linear-gradient(155deg,#1E2436 0%,#2A757B 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;border:1px solid rgba(72,184,192,0.35);">
-                                                         <span style="font-size:12px;letter-spacing:0.2em;color:#48b8c0;text-transform:uppercase;margin-bottom:8px;">Starting ₹9,000</span>
-                                                         <h5>Website Development</h5>
-                                                     </div>
+                                                     <a href="/service-enquiry?service=Website%20Development" style="text-decoration:none;display:block;height:100%;">
+                                                         <div class="offeringItem" style="background:linear-gradient(155deg,#1E2436 0%,#2A757B 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;border:1px solid rgba(72,184,192,0.35);cursor:pointer;">
+                                                             <span style="font-size:12px;letter-spacing:0.2em;color:#48b8c0;text-transform:uppercase;margin-bottom:8px;">Starting ₹9,000</span>
+                                                             <h5>Website Development</h5>
+                                                             <span style="font-size:12px;color:rgba(255,255,255,0.75);margin-top:6px;">Includes E-commerce &amp; Custom Software</span>
+                                                         </div>
+                                                     </a>
                                                  </div>
                                                  <div class="swiper-slide">
-                                                     <div class="offeringItem" style="background:linear-gradient(155deg,#1E2436 0%,#225e63 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;border:1px solid rgba(72,184,192,0.35);">
-                                                         <span style="font-size:12px;letter-spacing:0.2em;color:#48b8c0;text-transform:uppercase;margin-bottom:8px;">Starting ₹45,000</span>
-                                                         <h5>App Development</h5>
-                                                     </div>
+                                                     <a href="/service-enquiry?service=App%20Development" style="text-decoration:none;display:block;height:100%;">
+                                                         <div class="offeringItem" style="background:linear-gradient(155deg,#1E2436 0%,#225e63 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;border:1px solid rgba(72,184,192,0.35);cursor:pointer;">
+                                                             <span style="font-size:12px;letter-spacing:0.2em;color:#48b8c0;text-transform:uppercase;margin-bottom:8px;">Starting ₹45,000</span>
+                                                             <h5>App Development</h5>
+                                                             <span style="font-size:12px;color:rgba(255,255,255,0.75);margin-top:6px;">Includes E-commerce &amp; Custom Software</span>
+                                                         </div>
+                                                     </a>
                                                  </div>
                                                  <div class="swiper-slide">
-                                                     <div class="offeringItem" style="background:linear-gradient(155deg,#18202c 0%,#2A757B 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;border:1px solid rgba(72,184,192,0.35);">
-                                                         <span style="font-size:12px;letter-spacing:0.2em;color:#48b8c0;text-transform:uppercase;margin-bottom:8px;">Custom Quote</span>
-                                                         <h5>Custom Software Development</h5>
-                                                     </div>
-                                                 </div>
-                                                 <div class="swiper-slide">
-                                                     <div class="offeringItem" style="background:linear-gradient(155deg,#131b24 0%,#2A757B 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;border:1px solid rgba(72,184,192,0.35);">
-                                                         <span style="font-size:12px;letter-spacing:0.2em;color:#48b8c0;text-transform:uppercase;margin-bottom:8px;">Custom Quote</span>
-                                                         <h5>Automation and AI Workflows</h5>
-                                                     </div>
+                                                     <a href="/service-enquiry?service=Digital%20Marketing%20(Coming%20Soon)" style="text-decoration:none;display:block;height:100%;">
+                                                         <div class="offeringItem" style="background:linear-gradient(155deg,#131b24 0%,#2A757B 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;border:1px solid rgba(72,184,192,0.35);cursor:pointer;">
+                                                             <span style="font-size:12px;letter-spacing:0.2em;color:#a7f3d0;text-transform:uppercase;margin-bottom:8px;">Coming Soon</span>
+                                                             <h5>Digital Marketing (Coming Soon)</h5>
+                                                             <span style="font-size:12px;color:rgba(255,255,255,0.75);margin-top:6px;">Join Early Access Waitlist</span>
+                                                         </div>
+                                                     </a>
                                                  </div>
                                              </div>
                                          </div>
@@ -330,7 +327,7 @@
                          <div class="col-lg-6">
                              <div class="collaboratePara">
                                                                   <p>
-                                     As your dedicated web, software, and AI automation partner, we don’t just write code—we architect scalable digital ecosystems. From high-converting websites and mobile apps to custom internal tools and intelligent workflows, we collaborate closely with growing brands to transform their operations at scale.                                 </p>
+                                     As your dedicated website, mobile app, e-commerce, and custom software partner, we don’t just write code—we architect scalable digital ecosystems. From high-converting websites and mobile apps to custom internal tools, we collaborate closely with growing brands to transform their operations at scale.                                 </p>
                                                               </div>
 
 
@@ -369,18 +366,20 @@
                     <div class="footerContents">
                         <h4>Our Services <img src="/assets/images/arrowdown.svg" alt="arrowdown"></h4>
                         <ul class="footerNav">
-                            <li><a href="/offering?text=1">Website Development</a></li>
-                            <li><a href="/offering?text=2">App Development</a></li>
-                            <li><a href="/offering?text=3">Custom Software Development</a></li>
-                            <li><a href="/offering?text=4">Automation and AI Workflows</a></li>
+                            <li><a href="/service-enquiry?service=Website%20Development">Website Development</a></li>
+                            <li><a href="/service-enquiry?service=App%20Development">App Development</a></li>
+                            <li><a href="/service-enquiry?service=E-commerce%20Solutions">E-commerce Solutions</a></li>
+                            <li><a href="/service-enquiry?service=Custom%20Software%20Development">Custom Software Development</a></li>
+                            <li><a href="/service-enquiry?service=Digital%20Marketing%20(Coming%20Soon)">Digital Marketing (Coming Soon)</a></li>
                         </ul>
                     </div>
 
                     <div class="footerContents">
                         <h4>Know Us <img src="/assets/images/arrowdown.svg" alt="arrowdown"></h4>
                         <ul class="footerNav">
-                            <li><a href="/our-projects"><span>Our Projects</span></a></li>
-<li><a href="/about-us">About Us</a></li>
+                            <li><a href="/our-projects">Our Projects</a></li>
+                            <li><a href="/build-with-us">Build with Us</a></li>
+                            <li><a href="/about-us">About Us</a></li>
                             <li><a href="/contact-us">Contact Us</a></li>
                         </ul>
                     </div>

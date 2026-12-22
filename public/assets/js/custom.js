@@ -367,21 +367,21 @@ function setupAnimations() {
 
     // Smooth natural scroll from HERO -> SERVICES -> OUR WORK (no forced Observer/snap bounce)
 
-      // Click event on SCROLL DOWN
+    // Click event on SCROLL DOWN
 
-      // function scrollToOffering() {
-      //   ScrollTrigger.create({
-      //     trigger: ".outerWrapper",
-      //     start: "top top",
-      //     end: () => {
-      //       const offering = document.querySelector(".offeringsec");
-      //       return "+=" + (offering.offsetHeight - window.innerHeight);
-      //     },
-      //     pin: true,
-      //     pinSpacing: true,
-      //     anticipatePin: 1,
-      //   });
-      // }
+    // function scrollToOffering() {
+    //   ScrollTrigger.create({
+    //     trigger: ".outerWrapper",
+    //     start: "top top",
+    //     end: () => {
+    //       const offering = document.querySelector(".offeringsec");
+    //       return "+=" + (offering.offsetHeight - window.innerHeight);
+    //     },
+    //     pin: true,
+    //     pinSpacing: true,
+    //     anticipatePin: 1,
+    //   });
+    // }
     if (document.querySelector(".herobanner") && document.querySelector(".offeringsec")) {
       if (document.querySelector(".outerWrapper")) {
         ScrollTrigger.create({
@@ -690,7 +690,7 @@ function setupAnimations() {
         playPromise.catch(() => {
           // retry once layout & scroll settle
           setTimeout(() => {
-            video.play().catch(() => {});
+            video.play().catch(() => { });
           }, 500);
         });
       }
@@ -1717,7 +1717,7 @@ function setupAnimations() {
             }
             if (!hasActivated) {
               hasActivated = true;
-              video.play().catch(() => {});
+              video.play().catch(() => { });
             }
           },
         },
@@ -1856,7 +1856,7 @@ function setupAnimations() {
           if (document.fullscreenElement || document.webkitFullscreenElement) {
             (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
           } else if (video.requestFullscreen) {
-            video.requestFullscreen().catch(() => {});
+            video.requestFullscreen().catch(() => { });
           } else if (video.webkitRequestFullscreen) {
             video.webkitRequestFullscreen();
           } else if (video.webkitEnterFullscreen) {
@@ -2688,7 +2688,7 @@ if (document.querySelector(".earthContainer")) {
     pinSprites.push(icon);
   }
 
-  function createPins() {}
+  function createPins() { }
 
   /* TOOLTIP */
   const tooltip = document.createElement("div");

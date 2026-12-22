@@ -51,7 +51,7 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
         />
-        <link rel="stylesheet" href="/assets/css/style.css?v=33" />
+        <link rel="stylesheet" href="/assets/css/style.css?v=34" />
         <link rel="stylesheet" href="/assets/css/responsive.css?v=33" />
         <link rel="stylesheet" href="/assets/css/loader.css?v=33" />
       </head>

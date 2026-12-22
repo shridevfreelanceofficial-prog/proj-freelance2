@@ -5241,6 +5241,9 @@ span.selected-value {
   height: 52px !important;
   padding: 0 !important;
   border-radius: 50% !important;
+  corner-shape: round !important;
+  mask: none !important;
+  -webkit-mask: none !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;

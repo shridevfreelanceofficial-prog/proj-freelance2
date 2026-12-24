@@ -27,15 +27,27 @@ export function InstagramLogo({ className = 'w-5 h-5' }: { className?: string })
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
       <defs>
-        <linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#FD5949" />
-          <stop offset="50%" stopColor="#D6249F" />
-          <stop offset="100%" stopColor="#285AEB" />
-        </linearGradient>
+        <radialGradient id="ig-grad-official" cx="30%" cy="107%" r="150%">
+          <stop offset="0%" stopColor="#fdf497" />
+          <stop offset="5%" stopColor="#fdf497" />
+          <stop offset="45%" stopColor="#fd5949" />
+          <stop offset="60%" stopColor="#d6249f" />
+          <stop offset="90%" stopColor="#285AEB" />
+        </radialGradient>
       </defs>
-      <rect width="24" height="24" rx="6" fill="url(#ig-grad)" />
-      <circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" strokeWidth="1.9" />
-      <circle cx="17.3" cy="6.7" r="1.2" fill="#fff" />
+      <rect width="24" height="24" rx="5.5" fill="url(#ig-grad-official)" />
+      <rect
+        x="4.25"
+        y="4.25"
+        width="15.5"
+        height="15.5"
+        rx="4.2"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="1.75"
+      />
+      <circle cx="12" cy="12" r="3.6" fill="none" stroke="#fff" strokeWidth="1.75" />
+      <circle cx="16.6" cy="7.4" r="1.05" fill="#fff" />
     </svg>
   );
 }

@@ -12,6 +12,7 @@ import {
 
 export function BusinessPublicView({ business }: { business: BusinessRecord }) {
   const theme = getTheme(business.theme);
+  const customHex = business.theme?.startsWith('#') ? business.theme : null;
   const [showRecommendations, setShowRecommendations] = useState(false);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
@@ -46,6 +47,11 @@ export function BusinessPublicView({ business }: { business: BusinessRecord }) {
   return (
     <div
       className={`min-h-screen ${theme.pageBg} flex items-center justify-center p-4 sm:p-6 transition-colors duration-300`}
+      style={
+        customHex
+          ? { background: `linear-gradient(135deg, ${customHex}18 0%, ${customHex}35 100%)` }
+          : undefined
+      }
     >
       <div
         className={`w-full max-w-md ${theme.cardBg} border ${theme.cardBorder} rounded-3xl shadow-xl p-6 sm:p-8 animate-fade-in-up`}
@@ -73,6 +79,7 @@ export function BusinessPublicView({ business }: { business: BusinessRecord }) {
               <button
                 type="button"
                 onClick={handleGoogleReviewClick}
+                style={customHex ? { backgroundColor: customHex } : undefined}
                 className={`w-full flex items-center justify-between gap-3 px-5 py-3.5 rounded-2xl ${theme.accentBg} ${theme.accentHover} ${theme.accentText} font-semibold text-sm shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer`}
               >
                 <span className="flex items-center gap-3">
@@ -146,6 +153,7 @@ export function BusinessPublicView({ business }: { business: BusinessRecord }) {
               <button
                 type="button"
                 onClick={handleNextToReview}
+                style={customHex ? { backgroundColor: customHex } : undefined}
                 className={`flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl ${theme.accentBg} ${theme.accentHover} ${theme.accentText} text-sm font-semibold shadow-sm transition-all cursor-pointer`}
               >
                 Next

@@ -93,5 +93,22 @@ export const THEMES: Record<string, ThemeConfig> = {
 };
 
 export function getTheme(id: string): ThemeConfig {
+  if (id && id.startsWith('#')) {
+    return {
+      id,
+      name: 'Custom',
+      swatch: id,
+      pageBg: 'bg-slate-50',
+      cardBg: 'bg-white/95 backdrop-blur-md',
+      cardBorder: 'border-slate-200',
+      textPrimary: 'text-slate-900',
+      textSecondary: 'text-slate-600',
+      accentBg: '',
+      accentHover: 'hover:opacity-90',
+      accentText: 'text-white',
+      pillBg: 'bg-slate-100',
+      pillText: 'text-slate-800',
+    };
+  }
   return THEMES[id] ?? THEMES.ocean;
 }

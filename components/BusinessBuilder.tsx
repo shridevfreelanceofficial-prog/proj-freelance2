@@ -14,7 +14,10 @@ import {
   Infinity as InfinityIcon,
   Pencil,
   X,
+  QrCode,
+  Download,
 } from 'lucide-react';
+import QRCode from 'qrcode';
 import { GoogleLogo } from './BrandLogos';
 import { SocialPlatformSelect, SocialPlatform } from './SocialPlatformSelect';
 import { THEMES } from '@/lib/themes';
@@ -49,6 +52,11 @@ export function BusinessBuilder() {
 
   const [permanentList, setPermanentList] = useState<BusinessRecord[]>([]);
   const [loadingList, setLoadingList] = useState(true);
+  const [qrModal, setQrModal] = useState<{
+    name: string;
+    slug: string;
+    dataUrl: string;
+  } | null>(null);
 
   const fetchPermanentLinks = useCallback(async () => {
     try {
@@ -216,6 +224,24 @@ export function BusinessBuilder() {
     await navigator.clipboard.writeText(getShareUrl(slug));
     setCopiedKey(key);
     setTimeout(() => setCopiedKey(null), 2000);
+  };
+
+  const handleOpenQr = async (slug: string, businessName: string) => {
+    const url = getShareUrl(slug);
+    const dataUrl = await QRCode.toDataURL(url, {
+      width: 512,
+      margin: 2,
+      color: { dark: '#0f172a', light: '#ffffff' },
+    });
+    setQrModal({ name: businessName, slug, dataUrl });
+  };
+
+  const handleDownloadQr = () => {
+    if (!qrModal) return;
+    const a = document.createElement('a');
+    a.href = qrModal.dataUrl;
+    a.download = `${qrModal.slug}-qr.png`;
+    a.click();
   };
 
   return (
@@ -437,7 +463,7 @@ export function BusinessBuilder() {
             <Palette className="w-4 h-4 text-slate-500" />
             Choose Color Theme
           </label>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             {Object.values(THEMES).map((t) => (
               <button
                 key={t.id}
@@ -456,6 +482,22 @@ export function BusinessBuilder() {
                 {t.name}
               </button>
             ))}
+
+            <label
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border text-sm font-medium transition-all cursor-pointer ${
+                theme.startsWith('#')
+                  ? 'border-slate-900 bg-slate-900 text-white shadow-sm'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              <input
+                type="color"
+                value={theme.startsWith('#') ? theme : '#3b82f6'}
+                onChange={(e) => setTheme(e.target.value)}
+                className="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0"
+              />
+              <span>{theme.startsWith('#') ? theme.toUpperCase() : 'Custom Color'}</span>
+            </label>
           </div>
         </div>
 
@@ -530,6 +572,16 @@ export function BusinessBuilder() {
                 )}
                 {copiedKey === 'created' ? 'Copied' : 'Copy Link'}
               </button>
+              {createdResult.isPermanent && (
+                <button
+                  type="button"
+                  onClick={() => handleOpenQr(createdResult.slug, name || 'Business')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-emerald-200 text-emerald-800 text-xs font-semibold hover:bg-emerald-100/50 transition-colors cursor-pointer"
+                >
+                  <QrCode className="w-3.5 h-3.5" />
+                  QR Code
+                </button>
+              )}
               <a
                 href={`/b/${createdResult.slug}`}
                 target="_blank"
@@ -599,6 +651,14 @@ export function BusinessBuilder() {
                   </a>
                   <button
                     type="button"
+                    onClick={() => handleOpenQr(biz.slug, biz.name)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-medium transition-colors cursor-pointer"
+                  >
+                    <QrCode className="w-3.5 h-3.5" />
+                    QR
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => handleEdit(biz)}
                     className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-medium transition-colors cursor-pointer"
                   >
@@ -619,6 +679,51 @@ export function BusinessBuilder() {
           </div>
         )}
       </div>
+
+      {/* QR Code Modal */}
+      {qrModal && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setQrModal(null)}
+        >
+          <div
+            className="w-full max-w-sm bg-white rounded-3xl shadow-xl border border-slate-200 p-6 text-center space-y-4 animate-scale-in"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-900 truncate">
+                {qrModal.name} — QR Code
+              </h3>
+              <button
+                type="button"
+                onClick={() => setQrModal(null)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 inline-block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={qrModal.dataUrl}
+                alt={`QR code for ${qrModal.name}`}
+                className="w-56 h-56 mx-auto rounded-xl"
+              />
+            </div>
+            <p className="text-xs text-slate-500 break-all">
+              {getShareUrl(qrModal.slug)}
+            </p>
+            <button
+              type="button"
+              onClick={handleDownloadQr}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors cursor-pointer"
+            >
+              <Download className="w-4 h-4" />
+              Download QR Code (PNG)
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

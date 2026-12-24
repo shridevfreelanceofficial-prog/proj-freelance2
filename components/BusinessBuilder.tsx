@@ -178,41 +178,6 @@ export function BusinessBuilder() {
     });
   };
 
-  const handleCreateDemo = async () => {
-    const demoName = name.trim() || 'Sunrise Cafe & Bistro';
-    const demoGoogleUrl =
-      googleReviewUrl.trim() || 'https://search.google.com/local/writereview?placeid=DEMO';
-    const demoRecs = [
-      'Amazing coffee, warm atmosphere, and super friendly staff! Highly recommend.',
-      'Best breakfast spot in town. Fast service and fresh ingredients every time.',
-    ];
-    const demoSocials: SocialRow[] = [
-      { platform: 'instagram', url: 'https://instagram.com' },
-      { platform: 'facebook', url: 'https://facebook.com' },
-      { platform: 'youtube', url: 'https://youtube.com' },
-    ];
-
-    setEditingId(null);
-    setName(demoName);
-    setIncludeGoogleReview(true);
-    setGoogleReviewUrl(demoGoogleUrl);
-    setAddRecommendations(true);
-    setRecommendations(demoRecs);
-    setIncludeSocial(true);
-    setSocialLinks(demoSocials);
-
-    await submitPayload({
-      name: demoName,
-      includeGoogleReview: true,
-      googleReviewUrl: demoGoogleUrl,
-      recommendations: demoRecs,
-      includeSocial: true,
-      socialLinks: demoSocials,
-      theme,
-      linkType: 'temporary',
-    });
-  };
-
   const handleEdit = (biz: BusinessRecord) => {
     setEditingId(biz.id);
     setName(biz.name);
@@ -526,18 +491,6 @@ export function BusinessBuilder() {
               ? 'Save Permanent Link'
               : 'Generate Permanent Link'}
           </button>
-
-          {!editingId && (
-            <button
-              type="button"
-              disabled={submitting}
-              onClick={handleCreateDemo}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-60 text-slate-800 font-semibold text-sm transition-all cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4 text-amber-500" />
-              Create Demo Link
-            </button>
-          )}
         </div>
       </form>
 

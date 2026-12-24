@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createBusiness, listPermanentBusinesses, SocialLink } from '@/lib/db';
+import { ACCESS_COOKIE_NAME, isValidAccessToken } from '@/lib/auth';
 
 function slugify(name: string): string {
   const base =
@@ -13,7 +14,10 @@ function slugify(name: string): string {
   return `${base}-${suffix}`;
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  if (!isValidAccessToken(req.cookies.get(ACCESS_COOKIE_NAME)?.value)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const businesses = await listPermanentBusinesses();
     return NextResponse.json({ businesses });
@@ -24,6 +28,9 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  if (!isValidAccessToken(req.cookies.get(ACCESS_COOKIE_NAME)?.value)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const body = await req.json();
     const name = typeof body.name === 'string' ? body.name.trim() : '';

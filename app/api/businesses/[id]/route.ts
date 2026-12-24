@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { deleteBusiness, updateBusiness, SocialLink } from '@/lib/db';
+import { ACCESS_COOKIE_NAME, isValidAccessToken } from '@/lib/auth';
 
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!isValidAccessToken(req.cookies.get(ACCESS_COOKIE_NAME)?.value)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const { id } = await params;
     const body = await req.json();
@@ -85,9 +89,12 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!isValidAccessToken(req.cookies.get(ACCESS_COOKIE_NAME)?.value)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const { id } = await params;
     const deleted = await deleteBusiness(id);

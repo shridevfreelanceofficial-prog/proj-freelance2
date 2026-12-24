@@ -15,6 +15,7 @@ export interface BusinessRecord {
   include_social: boolean;
   social_links: SocialLink[];
   theme: string;
+  website_url: string | null;
   is_permanent: boolean;
   expires_at: string | null;
   created_at: string;
@@ -44,6 +45,7 @@ export async function ensureTable() {
       include_social BOOLEAN NOT NULL DEFAULT true,
       social_links JSONB NOT NULL DEFAULT '[]'::jsonb,
       theme TEXT NOT NULL DEFAULT 'ocean',
+      website_url TEXT,
       is_permanent BOOLEAN NOT NULL DEFAULT true,
       expires_at TIMESTAMPTZ,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -57,6 +59,10 @@ export async function ensureTable() {
     ALTER TABLE businesses
     ADD COLUMN IF NOT EXISTS expires_at TIMESTAMPTZ
   `;
+  await sql`
+    ALTER TABLE businesses
+    ADD COLUMN IF NOT EXISTS website_url TEXT
+  `;
   tableInitialized = true;
 }
 
@@ -69,6 +75,7 @@ export async function createBusiness(data: {
   include_social: boolean;
   social_links: SocialLink[];
   theme: string;
+  website_url: string | null;
   is_permanent: boolean;
   expires_at: string | null;
 }): Promise<BusinessRecord> {
@@ -84,6 +91,7 @@ export async function createBusiness(data: {
       include_social,
       social_links,
       theme,
+      website_url,
       is_permanent,
       expires_at
     ) VALUES (
@@ -95,6 +103,7 @@ export async function createBusiness(data: {
       ${data.include_social},
       ${JSON.stringify(data.social_links)}::jsonb,
       ${data.theme},
+      ${data.website_url},
       ${data.is_permanent},
       ${data.expires_at}
     )
@@ -134,6 +143,7 @@ export async function updateBusiness(
     include_social: boolean;
     social_links: SocialLink[];
     theme: string;
+    website_url: string | null;
   }
 ): Promise<BusinessRecord | null> {
   await ensureTable();
@@ -147,7 +157,8 @@ export async function updateBusiness(
       recommendations = ${JSON.stringify(data.recommendations)}::jsonb,
       include_social = ${data.include_social},
       social_links = ${JSON.stringify(data.social_links)}::jsonb,
-      theme = ${data.theme}
+      theme = ${data.theme},
+      website_url = ${data.website_url}
     WHERE id = ${id}
     RETURNING *
   `;

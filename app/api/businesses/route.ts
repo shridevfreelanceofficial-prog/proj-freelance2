@@ -39,6 +39,10 @@ export async function POST(req: NextRequest) {
       typeof body.googleReviewUrl === 'string' ? body.googleReviewUrl.trim() : '';
     const includeSocial = Boolean(body.includeSocial);
     const theme = typeof body.theme === 'string' ? body.theme : 'ocean';
+    const websiteUrl =
+      typeof body.websiteUrl === 'string' && body.websiteUrl.trim().length > 0
+        ? body.websiteUrl.trim()
+        : null;
     const linkType = body.linkType === 'temporary' ? 'temporary' : 'permanent';
 
     if (!name) {
@@ -104,6 +108,7 @@ export async function POST(req: NextRequest) {
       include_social: includeSocial,
       social_links: includeSocial ? socialLinks : [],
       theme,
+      website_url: websiteUrl,
       is_permanent: isPermanent,
       expires_at: expiresAt,
     });

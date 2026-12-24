@@ -16,6 +16,7 @@ import {
   X,
   QrCode,
   Download,
+  Globe,
 } from 'lucide-react';
 import QRCode from 'qrcode';
 import { GoogleLogo } from './BrandLogos';
@@ -31,6 +32,7 @@ interface SocialRow {
 export function BusinessBuilder() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [name, setName] = useState('');
+  const [websiteUrl, setWebsiteUrl] = useState('');
   const [includeGoogleReview, setIncludeGoogleReview] = useState(true);
   const [googleReviewUrl, setGoogleReviewUrl] = useState('');
   const [addRecommendations, setAddRecommendations] = useState(false);
@@ -107,6 +109,7 @@ export function BusinessBuilder() {
   const resetForm = () => {
     setEditingId(null);
     setName('');
+    setWebsiteUrl('');
     setIncludeGoogleReview(true);
     setGoogleReviewUrl('');
     setAddRecommendations(false);
@@ -119,6 +122,7 @@ export function BusinessBuilder() {
   const submitPayload = async (
     payload: {
       name: string;
+      websiteUrl: string;
       includeGoogleReview: boolean;
       googleReviewUrl: string;
       recommendations: string[];
@@ -176,6 +180,7 @@ export function BusinessBuilder() {
   const handleGenerate = async (linkType: 'temporary' | 'permanent') => {
     await submitPayload({
       name,
+      websiteUrl,
       includeGoogleReview,
       googleReviewUrl,
       recommendations: addRecommendations ? recommendations : [],
@@ -189,6 +194,7 @@ export function BusinessBuilder() {
   const handleEdit = (biz: BusinessRecord) => {
     setEditingId(biz.id);
     setName(biz.name);
+    setWebsiteUrl(biz.website_url ?? '');
     setIncludeGoogleReview(biz.include_google_review);
     setGoogleReviewUrl(biz.google_review_url ?? '');
     const recs = Array.isArray(biz.recommendations) ? biz.recommendations : [];
@@ -291,6 +297,21 @@ export function BusinessBuilder() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g., Sunrise Cafe & Bistro"
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+          />
+        </div>
+
+        {/* Website Link (Optional) */}
+        <div>
+          <label className="flex items-center gap-1.5 text-sm font-semibold text-slate-800 mb-2">
+            <Globe className="w-4 h-4 text-slate-500" />
+            Website Link <span className="text-xs font-normal text-slate-400">(Optional)</span>
+          </label>
+          <input
+            type="url"
+            value={websiteUrl}
+            onChange={(e) => setWebsiteUrl(e.target.value)}
+            placeholder="https://yourbusiness.com"
             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
           />
         </div>

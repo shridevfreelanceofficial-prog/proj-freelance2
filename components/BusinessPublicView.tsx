@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Copy, Check, ArrowRight, ArrowLeft, ExternalLink } from 'lucide-react';
+import { Copy, Check, ArrowRight, ArrowLeft, ExternalLink, Globe } from 'lucide-react';
 import { BusinessRecord } from '@/lib/db';
 import { getTheme } from '@/lib/themes';
 import {
@@ -108,6 +108,23 @@ export function BusinessPublicView({ business }: { business: BusinessRecord }) {
                   <ExternalLink className="w-4 h-4 text-slate-400" />
                 </a>
               ))}
+
+            {business.website_url && (
+              <a
+                href={business.website_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full flex items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-white border border-slate-200/90 text-slate-800 hover:bg-slate-50 font-semibold text-sm shadow-xs transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <span className="flex items-center gap-3">
+                  <span className="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center shrink-0">
+                    <Globe className="w-4 h-4 text-slate-700" />
+                  </span>
+                  <span>Visit Our Website</span>
+                </span>
+                <ExternalLink className="w-4 h-4 text-slate-400" />
+              </a>
+            )}
           </div>
         ) : (
           <div className="space-y-4 animate-scale-in">

@@ -18,6 +18,10 @@ export async function PATCH(
       typeof body.googleReviewUrl === 'string' ? body.googleReviewUrl.trim() : '';
     const includeSocial = Boolean(body.includeSocial);
     const theme = typeof body.theme === 'string' ? body.theme : 'ocean';
+    const websiteUrl =
+      typeof body.websiteUrl === 'string' && body.websiteUrl.trim().length > 0
+        ? body.websiteUrl.trim()
+        : null;
 
     if (!name) {
       return NextResponse.json({ error: 'Business name is required.' }, { status: 400 });
@@ -75,6 +79,7 @@ export async function PATCH(
       include_social: includeSocial,
       social_links: includeSocial ? socialLinks : [],
       theme,
+      website_url: websiteUrl,
     });
 
     if (!updated) {

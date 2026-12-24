@@ -1,26 +1,9 @@
-import type { Metadata } from "next";
-import { Spectral, Montserrat } from "next/font/google";
-import LegacyScripts from "@/components/LegacyScripts";
-import "./globals.css";
-
-const spectral = Spectral({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--spectral",
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--montserrat",
-  display: "swap",
-});
+import type { Metadata } from 'next';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: "ShriDev Freelance | Websites, Custom Software & Automation",
-  description:
-    "ShriDev Freelance builds high-performance websites, mobile apps, custom software, and AI automation workflows for growing brands.",
+  title: 'Review & Social Link Builder',
+  description: 'Create branded Google Review & Social Media link pages for your business.',
 };
 
 export default function RootLayout({
@@ -29,35 +12,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spectral.variable} ${montserrat.variable}`}>
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-        />
-        <link rel="stylesheet" href="/assets/css/style.css?v=34" />
-        <link rel="stylesheet" href="/assets/css/responsive.css?v=33" />
-        <link rel="stylesheet" href="/assets/css/loader.css?v=33" />
-      </head>
-      <body>
+    <html lang="en">
+      <body className="antialiased min-h-screen bg-slate-50 text-slate-900">
         {children}
-        <LegacyScripts />
       </body>
     </html>
   );

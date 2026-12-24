@@ -1,9 +1,9 @@
-import fs from "fs";
-import path from "path";
+import { BusinessBuilder } from '@/components/BusinessBuilder';
 
-export default function Home() {
-  const htmlPath = path.join(process.cwd(), "public", "assets", "home-body.html");
-  const bodyHtml = fs.readFileSync(htmlPath, "utf8");
-
-  return <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: bodyHtml }} />;
+export default function HomePage() {
+  return (
+    <main className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-50/50">
+      <BusinessBuilder />
+    </main>
+  );
 }
